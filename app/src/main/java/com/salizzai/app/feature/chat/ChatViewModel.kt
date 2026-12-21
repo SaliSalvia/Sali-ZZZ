@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -199,7 +200,8 @@ class ChatViewModel(
                 val conv = Conversation(
                     id = convId,
                     title = userMsgContent.take(50).ifBlank { "گفتگوی جدید" },
-                    model = currentState.model
+                    model = currentState.model,
+                    userId = userPrefs.loggedInUserId.first()
                 )
                 database.conversationDao().insert(conv)
                 _uiState.update { it.copy(conversationId = convId, conversationTitle = conv.title) }
