@@ -133,7 +133,7 @@ object ZipExtractor {
             }
         }
 
-        ExtractionResult(
+        return ExtractionResult(
             fileTree = tree,
             extractedText = sb.toString(),
             fileCount = files.size,
