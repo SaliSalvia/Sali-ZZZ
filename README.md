@@ -1,146 +1,99 @@
-```text
-             .,.................;,
-           ,,.                .:.
-          ,.   ,,..........,:,,
-        .,    .:.                      .,.:,
-        ,.          . ....,,          ,, ,,
-         ,,...........    .: :,,,.., .. ,. .:,,,,.:....,...:
-                   .:,   ,:..:,,:  ,,. ,  .,,,,:. ,:. ,,,,,
-     ................   ,,,..,,, .,,. :.....,,:  ,,  :.
-   ,,.                .,.,. ,,,..::,...:;, .,,..,:..:
- .,.  ...,...,,,,,,,,,,. :,,,,,,..,.,.,..,,........,
-.;::;:::.  .,,,,,,,,,...,....,;.
-         .,.                .:.
-        ,,   .,..........,::,       ....          ..
-       ,.    ,,........,  .        .,.:.        .:.:.
-       ,,      .       .;. ,,,.,, .: ,,,,, .,.:.,:;..,,,.,,
-        ,,........:.   .:.::,:: ,;, :.,, ;,,.,;, ,, ::::: :,
-     .............,   ,:,,,,:, .;, :. ,. :,.,:, ,,,,,,:, .,
-   ,,....            ::,. :::  ;:  ,;.,,  ,,,, ,;,. :,: .:
- ,,.   ............,, .,.,.,,.,,.,.,,  :.,. :.,,,,...,,.,,
-;+::;;:,..........
-```
+<div align="center">
 
-# Sali-ZZai — Native Android App
+# Sali-ZZai
+### کلاینت بومی اندروید برای سرویس Z.ai
 
-<div dir="rtl">
+**گفت‌وگوی استریم‌شده، جست‌وجوی وب و تولید تصویر با رابط Native، ذخیره محلی گفتگوها و مدیریت فایل ZIP.**
 
-اپ نیتیو اندروید (Kotlin + Jetpack Compose) برای Z.ai — بدون نیاز به سرور!
+![Android](https://img.shields.io/badge/Android-Kotlin-3DDC84?logo=android&logoColor=white)
+![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4)
+![Architecture](https://img.shields.io/badge/Architecture-MVVM-6C63FF)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## ✨ ویژگی‌ها
+</div>
 
-- 🔐 **بدون سرور** — تمام داده‌ها روی گوشی ذخیره می‌شوند (Room Database)
-- 🎨 **Material 3 + Jetpack Compose** — رابط کاربری مدرن اندروید
-- 📦 **استخراج ZIP روی دستگاه** — با `java.util.zip` (بدون کتابخانه خارجی)
-- 💬 **چت استریم زنده** با Z.ai API (OkHttp + SSE)
-- 🗂️ **نمایشگر درختی تعاملی** ساختار پوشه ZIP
-- 🖼️ **تولید تصویر** با Z.ai
-- 🔍 **جستجوی وب** با Z.ai
-- 🔒 **رمزنگاری** API Key با EncryptedSharedPreferences
-- 🎨 **لوگوی Z بنفش** (#7C1FA8) با آیکون Adaptive
+---
 
-## 🛠 تکنولوژی‌ها
+## معرفی
 
-- **Language**: Kotlin 2.0
-- **UI**: Jetpack Compose + Material 3
-- **Architecture**: MVVM (ViewModel + StateFlow)
-- **Networking**: OkHttp + Kotlin Serialization + SSE
-- **Database**: Room (SQLite)
-- **Preferences**: DataStore (Encrypted)
-- **Image Loading**: Coil
-- **Markdown**: Markwon
-- **Build**: Gradle 8.9 (Kotlin DSL)
+**Sali-ZZai** یک اپلیکیشن Native اندروید برای دسترسی مستقیم به API سرویس Z.ai است. برخلاف یک WebView ساده، برنامه رابط بومی، تاریخچه گفتگو، تنظیمات و پردازش فایل را در خود اپلیکیشن مدیریت می‌کند و پاسخ مدل را به‌صورت جریانی نمایش می‌دهد.
 
-## 🏗️ ساخت APK
+برنامه به سرور واسط اختصاصی نیاز ندارد؛ با این حال، برای اجرای چت، جست‌وجوی وب و تولید تصویر، درخواست‌ها از طریق اینترنت به API سرویس Z.ai ارسال می‌شوند. «بدون سرور واسط» به معنی «کاملاً آفلاین» نیست.
 
-### روش ۱: GitHub Actions (خودکار)
-این ریپو شامل workflow کاملی است که APK را خودکار می‌سازد:
+## قابلیت‌های اصلی
 
-۱. پروژه را به GitHub پوش کنید
-۲. به تب **Actions** بروید
-۳. روی **Build Android APK** کلیک کنید
-۴. روی **Run workflow** بزنید
-۵. پس از ~۱۰ دقیقه، APK را از **Artifacts** دانلود کنید
+- چت با دریافت زنده پاسخ از Z.ai از طریق SSE.
+- ذخیره تاریخچه و داده‌های محلی با Room.
+- تولید تصویر از طریق API سرویس.
+- جست‌وجوی وب از طریق قابلیت‌های ارائه‌شده توسط Z.ai.
+- ورود فایل ZIP و نمایش ساختار درختی محتویات آرشیو.
+- استخراج ZIP روی دستگاه با ابزارهای استاندارد Java.
+- مدیریت کلید API در تنظیمات برنامه.
+- نمایش Markdown و وضعیت‌های تعاملی گفتگو.
+- رابط بومی مبتنی بر Material 3 و Jetpack Compose.
 
-### روش ۲: Android Studio
-۱. این پروژه را در Android Studio باز کنید
-۲. روی **Run** بزنید (Shift+F10)
-۳. APK در `app/build/outputs/apk/debug/` ساخته می‌شود
+## معماری و فناوری‌ها
 
-### روش ۳: خط فرمان
-```bash
+| بخش | فناوری |
+|---|---|
+| زبان | Kotlin 2.0 |
+| رابط کاربری | Jetpack Compose و Material 3 |
+| معماری | MVVM، ViewModel و StateFlow |
+| ارتباط شبکه | OkHttp، Kotlin Serialization و SSE |
+| پایگاه داده | Room / SQLite |
+| تنظیمات | DataStore و سازوکارهای امن ذخیره ترجیحات |
+| تصویر | Coil |
+| Markdown | Markwon |
+| ساخت | Gradle و Kotlin DSL |
+
+## ساخت APK
+
+### ساخت محلی
+
+~~~bash
+git clone https://github.com/SaliSalvia/Sali-ZZZ.git
+cd Sali-ZZZ
+./gradlew assembleDebug
+~~~
+
+برای ساخت Release:
+
+~~~bash
 ./gradlew assembleRelease
-# APK در: app/build/outputs/apk/release/app-release.apk
-```
+~~~
 
-## 📱 نصب APK
+امضای Release را با کلید اختصاصی و خارج از Git مدیریت کنید.
 
-پس از دانلود APK:
-- در مرورگر اندروید، روی APK بزنید
-- اجازه "نصب از منابع ناشناس" بدهید
-- برنامه را باز کنید
+### ساخت با GitHub Actions
 
-## 🔑 تنظیم API Key
+مخزن Workflow ساخت APK دارد. از تب Actions، Workflow مربوط به Build Android APK را اجرا کنید و در صورت موفقیت، Artifact همان اجرا را دریافت کنید.
 
-برنامه را باز کنید → به **تنظیمات** بروید → **Z.ai API Key** را وارد کنید.
+## پیکربندی API
 
-برای دریافت API Key:
-۱. به https://chat.z.ai بروید
-۲. وارد شوید
-۳. به **Settings → API Keys** بروید
+پس از نصب برنامه، وارد تنظیمات شوید و کلید API معتبر Z.ai را وارد کنید. کلید معتبر باید از مسیر رسمی سرویس دریافت شود. کلید واقعی را در README، Issue، Screenshot یا Commit قرار ندهید.
 
-## 📁 ساختار پروژه
+## حریم خصوصی و محدودیت‌ها
 
-```
-native-android/
-├── app/
-│   ├── build.gradle.kts
-│   ├── proguard-rules.pro
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/salizzai/app/
-│       │   ├── SaliZZaiApp.kt          # Application class
-│       │   ├── MainActivity.kt         # Single activity
-│       │   ├── data/
-│       │   │   ├── api/ZaiApiClient.kt # Direct Z.ai calls (no server)
-│       │   │   ├── db/                 # Room database + DAOs
-│       │   │   ├── model/              # Data classes
-│       │   │   └── prefs/              # UserPreferences
-│       │   ├── feature/
-│       │   │   ├── chat/               # Chat screen + ViewModel
-│       │   │   ├── history/            # History list
-│       │   │   ├── settings/           # Settings screen
-│       │   │   ├── imagegen/           # Image generation
-│       │   │   ├── discover/           # Web search
-│       │   │   └── ziptree/            # ZIP file tree viewer
-│       │   ├── ui/
-│       │   │   ├── theme/              # Color, Theme, Typography
-│       │   │   └── components/         # Markdown, ThinkingIndicator
-│       │   └── util/
-│       │       ├── PasswordHasher.kt   # PBKDF2 hashing
-│       │       └── ZipExtractor.kt     # ZIP extraction
-│       └── res/
-│           ├── drawable/               # Logo (Z with purple)
-│           ├── values/                 # Strings, colors, themes
-│           └── xml/                    # Backup + network config
-├── .github/workflows/build-apk.yml    # GitHub Actions
-├── build.gradle.kts                   # Project-level
-├── settings.gradle.kts
-├── gradle.properties
-└── README.md
-```
+- تاریخچه گفتگو و داده‌های برنامه در فضای محلی ذخیره می‌شوند.
+- متن درخواست، فایل یا داده‌ای که برای پردازش ارسال می‌کنید ممکن است به سرویس Z.ai منتقل شود.
+- امنیت و نگهداری داده در سمت Provider تابع سیاست همان سرویس است.
+- استفاده از قابلیت‌های API به اینترنت، اعتبار کلید، سهمیه و دسترس‌پذیری سرویس وابسته است.
+- محدودیت‌های مدل و سرویس بیرونی از کنترل برنامه خارج‌اند.
 
-## 📚 مستندات
+## مستندات و آزمون
 
-| سند | محتوا |
-| --- | --- |
-| [اسکورکارت آمادگی محصول](docs/PRODUCT_READINESS_SCORECARD.md) | ارزیابی وضعیت فعلی + نقشه راه ۳۰/۶۰/۹۰ روزه |
-| [ماتریس تست دستگاه](docs/DEVICE_TESTING_MATRIX.md) | برنامه تست روی دستگاه‌های واقعی |
-| [سیاست حریم خصوصی](PRIVACY.md) · [امنیت](SECURITY.md) | مستندات قانونی و امنیتی برای انتشار در استور |
-| [مشارکت](CONTRIBUTING.md) | قوانین تنظیم، تست و PR |
+راهنمای آمادگی محصول، ماتریس تست دستگاه، سیاست‌های امنیت و حریم خصوصی و دستورالعمل مشارکت در فایل‌های مرتبط مخزن قرار دارند. پیش از انتشار عمومی، Build روی دستگاه واقعی، مدیریت خطاهای شبکه و رفتار ذخیره‌سازی را بررسی کنید.
 
-## 📜 لایسنس
+## مجوز
 
-MIT
+مجوز پروژه در فایل LICENSE مخزن مشخص شده است.
+
+---
+
+<div align="center">
+
+**Sali-ZZai — تجربه بومی اندروید برای سرویس Z.ai.**
+
+[مشاهده مخزن](https://github.com/SaliSalvia/Sali-ZZZ)
 
 </div>
