@@ -199,10 +199,12 @@ class ZaiApiClient(
             request.temperature?.let { put("temperature", it) }
             putJsonArray("messages") {
                 request.messages.forEach { msg ->
-                    addJsonObject {
-                        put("role", msg.role)
-                        put("content", msg.content)
-                    }
+                    add(
+                        buildJsonObject {
+                            put("role", msg.role)
+                            put("content", msg.content)
+                        }
+                    )
                 }
             }
         }.toString()
